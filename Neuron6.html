@@ -1,0 +1,485 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Neuron • AI Engineering</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d0e12;color:#f7f7fa;font:16px/1.5 "Segoe UI",Arial,sans-serif;--lime:#cbff72;--mut:#abaeba;--edge:#2b2c34}main,.bar{width:min(1180px,90%);margin:auto}header{border-bottom:1px solid var(--edge)}.bar,.row,nav,button,a,.badge,.brand{display:flex;align-items:center;gap:10px}.bar,.between{justify-content:space-between}.bar{height:78px}.brand{font-size:24px;font-weight:700;letter-spacing:-1px}.brand svg{width:36px;height:36px;color:var(--lime)}button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none;padding:0;font-size:14px;font-weight:600;justify-content:center;border-radius:10px}button:hover,a:hover{filter:brightness(1.18);color:var(--lime)}nav{gap:5px}nav button{color:var(--mut);padding:10px 15px;font-weight:500}nav .active{background:#262e20;color:var(--lime)}svg{width:19px;height:19px;flex:none}.stats{gap:19px;font-size:14px;font-weight:600}.stats svg{color:#ff995a}.xp svg{color:var(--lime)}.avatar{background:#bab0ff;border-radius:50%;color:#19162e;width:37px;height:37px;display:grid;place-items:center;font-size:16px}.avatar:hover{color:black}main{padding:36px 0 80px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3vw,38px);letter-spacing:-1.5px;line-height:1.25}h2{font-size:23px;letter-spacing:-.75px}h3{font-size:18px}p,small,.muted{color:var(--mut)}small{font-size:14px}.intro{margin-bottom:26px}.intro p{margin-top:6px}.date{color:#c3c4cf;font-size:14px}.hero{background:linear-gradient(110deg,#d2c8ff,#ada1fb 75%,#b8aeff);position:relative;isolation:isolate;overflow:hidden;border-radius:24px;color:#15132b;padding:34px 40px}.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.label{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.hero h2{font-size:clamp(32px,4vw,52px);line-height:1.15;letter-spacing:-2px;margin:15px 0 8px}.hero p{color:#373353;font-weight:500}.track{height:6px;background:#17132f30;border-radius:8px;overflow:hidden;flex:1}.track div{background:#211b40;height:100%}.progress{max-width:340px;margin:21px 0;font-size:14px;font-weight:600;gap:14px}.btn{background:var(--lime);color:#131612;padding:13px 22px;display:inline-flex}.hero .btn{background:#15141e;color:white}.btn:hover{color:#111;filter:brightness(.93)}.hero .btn:hover{background:#302953;color:white}.split{display:grid;grid-template-columns:1.85fr 1fr;gap:24px;margin:28px 0}.panel,.card{background:#17181e;border:1px solid var(--edge);border-radius:20px;padding:25px 28px}.task{display:flex;align-items:center;gap:16px;padding:17px 0;border-bottom:1px solid var(--edge)}.task:last-child{border:0;padding-bottom:0}.task button.title{flex:1;text-align:left;display:block;font-size:16px}.title small{display:block;font-weight:400;margin-top:2px}.tile{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--ink);background:color-mix(in srgb,var(--ink) 12%,transparent)}.tile svg{width:22px;height:22px}.check{border:2px solid #51525e;border-radius:50%;width:23px;height:23px;flex:none}.done .check{background:var(--lime);border-color:var(--lime);color:black}.done .title{text-decoration:line-through;color:var(--mut)}.challenge{background:radial-gradient(ellipse at 50% 36%,#352453,#1c192a 68%);border-color:#3b304f;display:flex;flex-direction:column}.challenge .label{color:#c6afff}.reward{font-weight:600;color:var(--lime);font-size:13px}.pixel{height:145px;display:grid;place-items:center;background:radial-gradient(#aa89ed38 1px,transparent 1px) center/16px 16px;mask-image:linear-gradient(transparent,#000 15% 84%,transparent);margin:10px 0}.pixel svg{width:210px;height:115px;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 0 12px #ad7cff55)}@keyframes bob{50%{transform:translateY(-6px)}}.challenge p{font-size:15px;margin:5px 0 19px;color:#c6c2d4}.challenge .btn{margin-top:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin:20px 0 34px}.card{display:flex;flex-direction:column;align-items:start;gap:12px;overflow-wrap:anywhere}.card p{flex:1}.link{color:var(--lime)}.outline{border:1px solid #484952;padding:10px 16px}.wrap{flex-wrap:wrap}.stack{display:grid;gap:16px}.stack button,.stack a{justify-content:flex-start;text-align:left}dialog{width:min(530px,94%);background:#1b1c24;color:white;border:1px solid #40414d;border-radius:22px;padding:30px}dialog::backdrop{background:#05050acc;backdrop-filter:blur(6px)}dialog .between{margin-bottom:20px}dialog button.btn{justify-content:center}pre,input,textarea{background:#0d0e13;border:1px solid #393a45;color:white;padding:14px;border-radius:10px;width:100%;font-size:16px;white-space:pre-wrap;margin:0}textarea{font:inherit;min-height:120px}input[type=range]{accent-color:var(--lime)}.close{font-size:25px}.accent{color:var(--lime)}.space{margin-top:28px}.card .label{color:#b9acff}
+@media(max-width:950px){.bar{flex-wrap:wrap;height:auto;padding:14px 0}nav{order:3;width:100%;overflow:auto}nav button{flex:1;white-space:nowrap}.split{grid-template-columns:1.4fr 1fr}.panel{padding:20px}.hero{padding:28px}.date{display:none}}
+@media(max-width:740px){.split{grid-template-columns:1fr;gap:18px}.hero{padding:24px 21px 143px}.hero canvas{top:auto;height:190px}.hero h2{font-size:32px;letter-spacing:-1.4px}.hero p{font-size:14px}.stats{gap:10px}.stats .row{gap:4px}.task{gap:10px}.task button.title{font-size:15px}.panel{padding:19px}.intro p{font-size:14px}main{padding-top:24px}nav button{padding:9px 11px}.grid{grid-template-columns:1fr}.brand{font-size:21px}.brand svg{width:29px}.pixel{height:132px}h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><style>body{--accent:#b8a6ff;--lime:#ceff79;--edge:#2b2c35;background:#0d0e13;font-family:Inter,"Segoe UI",Arial,sans-serif}
+header{height:0;border:0}.bar{position:fixed;left:0;top:0;width:222px;height:100vh;display:flex;flex-direction:column;align-items:stretch;background:#131419;border-right:1px solid var(--edge);padding:30px 17px 18px;z-index:2;gap:24px;flex-wrap:nowrap}.brand{padding-left:10px;font-size:26px}.brand:after{content:"6.0";font:600 12px monospace;background:#303139;padding:4px 6px;border-radius:5px;color:#ccc}.bar nav{display:flex;flex-direction:column;align-items:stretch;gap:3px;overflow:auto;order:0;scrollbar-width:thin;flex:1}.bar nav button{justify-content:start;flex:0;padding:10px 12px;font-weight:500;gap:13px;font-size:15px}.bar nav button.active{background:#293225}.navgroup{padding:20px 12px 6px;color:#9495a3;font-size:12px;font-weight:650;letter-spacing:1.6px}.navgroup:first-child{padding-top:4px}.stats{padding:16px 0 0;justify-content:space-around;border-top:1px solid var(--edge);gap:6px}.stats .row{gap:4px}.stats .avatar{width:32px;height:32px}
+main{margin-left:calc(222px + max(4vw,(100vw - 1430px)/2));width:min(1208px,calc(92vw - 222px));padding-top:40px}
+h1{font-weight:650}h2,h3{font-weight:620}h3{letter-spacing:-.35px}.hero{padding:34px 36px}.hero h2{font-size:clamp(32px,3.45vw,51px)}.hero p{max-width:52%}.btn,.outline,.tile,.card,nav button{transition:background .2s,transform .2s}.btn:hover,.outline:hover{transform:translateY(-2px)}.split{grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:20px;margin:22px 0}.panel,.card{padding:23px;border-radius:18px;min-width:0}.panel h2{font-size:22px}.card{position:relative}.card:hover{border-color:#555065}.task{gap:12px}.tile{width:42px;height:42px}.hero .btn{background:#161522}.challenge .pixel{height:132px}.label{line-height:1.5}select{appearance:none;padding:12px 38px 12px 14px;background:#101117 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23ccc' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center/18px;border:1px solid #43434d;border-radius:10px;color:white;font-size:16px;width:100%;min-width:0}
+input,textarea,select{margin-top:6px;accent-color:var(--lime)}input[type=checkbox]{width:auto;margin:0 8px 0 0}textarea{resize:vertical}input[type=file]{padding:10px}input::file-selector-button{border:0;padding:7px;border-radius:5px;margin-right:10px;cursor:pointer}.stack{align-content:start;min-width:0;grid-template-columns:minmax(0,1fr)}.stack .btn{justify-content:center}.stack .row{flex-wrap:wrap}pre,.prose{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}.grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}.metric{font-size:30px;letter-spacing:-1px;color:var(--lime)}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:20px 0}.tiles .card{gap:4px;padding:18px}.half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0}.violet{color:var(--accent)}.dark{background:#101116;padding:18px;border-radius:12px}.alert{color:#ffbf91}.rail{height:8px;background:#373741;border-radius:6px;overflow:hidden}.rail div{height:100%;background:var(--accent)}.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:6px}.heat span{background:#303039;aspect-ratio:1;border-radius:4px}.heat .on{background:var(--lime)}.editor{font:16px/1.65 Consolas,monospace;min-height:305px;color:#d5c6ff;tab-size:4}.chart{width:100%;height:auto;max-height:310px;border-radius:12px;background:#101116}.notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:90%;background:#e2d9ff;color:#12121a;padding:14px 24px;border-radius:15px;z-index:20}.task .title{overflow-wrap:anywhere}button:disabled{opacity:.55;cursor:default}.grid .card button{text-align:left}.grid .card .btn{align-self:stretch}.route{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:16px 0}.route button{width:42px;height:42px;background:#262632}.route .current{background:#bcacff;color:#16151e}.route .completed{color:#121212;background:var(--lime)}.mini{font-size:14px;color:#b9bac7}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#252630;padding:10px 14px}.tabs .active{background:#c3afff;color:#14151b}dialog{max-height:88vh}dialog .notice{position:static;transform:none}.row>label{flex:1;min-width:110px}.panel .stack{margin-top:12px}a{overflow-wrap:anywhere;max-width:100%}.panel,.card{overflow-wrap:anywhere}.stack .row .btn{flex-shrink:0}
+@media(max-width:1110px){.bar{width:190px;padding:20px 10px}.stats{font-size:13px}main{margin-left:calc(190px + 3vw);width:calc(94vw - 190px)}.panel{padding:17px}.split{grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr)}.date{display:none}.task button.title{font-size:15px}.hero{padding:28px}}
+@media(max-width:930px){header{height:auto}.bar{position:static;display:flex;width:94%;background:none;flex-direction:row;flex-wrap:wrap;border:0;height:auto;padding:12px 0;gap:12px}.bar nav{order:3;flex-direction:row;overflow-x:auto;flex:1 0 100%;padding-bottom:6px}.bar nav button{font-size:14px;white-space:nowrap}.navgroup{display:none}.stats{border:0;padding:0;gap:12px}.brand{padding:0;font-size:22px}main{margin:auto;width:94%;padding-top:15px}.hero h2{max-width:60%}}
+@media(max-width:740px){.half,.split,.grid{grid-template-columns:minmax(0,1fr)}.hero{padding:22px 20px 147px}.hero p,.hero h2{max-width:none}.hero h2{font-size:32px}.bar{width:92%}.task{gap:10px}.brand:after{display:none}.stats{gap:8px}main{width:92%}.tiles{grid-template-columns:1fr 1fr}.grid .card{padding:18px}.hero .progress{margin:15px 0}.panel h2{font-size:19px}dialog{padding:18px}}
+</style><header><div class=bar><div class=brand><svg viewBox="0 0 40 40" fill="currentColor"><path d="M2 27 14 6h9L7 34H2zM12 34 28 6h8v7L24 34h-6l12-21-14 21zM29 34l7-12v12z"/></svg>Neuron</div><nav></nav><div class="row stats"></div></div></header><main></main><dialog></dialog><script>
+const modules=[
+["Python Foundations","Learn Python • freeCodeCamp","rfscVS0vtbw","Python tutorial","https://docs.python.org/3/tutorial/","A train delay calculator",[
+["Variables & data types","Store a train name, scheduled time in minutes and delay. Print the new arrival time. Try a zero delay.","name = 'Express'\narrival = 540\ndelay = 15\nprint(name, arrival + delay)"],
+["Strings & input","Ask for a station name and delay with input(). Convert minutes with int() and print a formatted message."],
+["Conditions","Use if, elif and else to label early, on-time and late arrivals. Test −1, 0 and 1."],
+["Loops","Loop over [5, 0, 20, 15]. Count trains more than ten minutes late. Expect two."],
+["Lists & dictionaries","Represent three trains as dictionaries. Sort the list by delay and print the worst one."],
+["Functions","Write mean_delay(values). Return None for an empty list. Test it with [3, 7]."],
+["Build the calculator","Combine your functions into a menu. Handle invalid inputs and write three example runs in a README."]]],
+["Math for ML","Vectors • 3Blue1Brown","fNk_zzaMoSs","Mathematics for ML","https://mml-book.github.io/","A similarity search in plain Python",[
+["Vectors","Encode distance and duration as a pair. Plot two pairs on paper and add them component by component."],["Dot products","Multiply corresponding entries and add. Check that [1,2] dot [3,4] gives 11."],["Matrices","Apply weights [2,1] to each row of [[1,3],[2,4]]. Check for [5,8]."],["Mean & variance","Calculate the mean and average squared distance from it for [1,2,3]."],["Probability","Count late trains out of ten. Compare the fraction with the fraction on rainy days."],["Gradients","Plot x². Starting at 4, repeat x = x - 0.1 * 2 * x ten times. Track the loss."],["Find similar routes","Scale route features to comparable ranges. Rank five routes by Euclidean distance to a query. Explain the closest match."]]],
+["Data Analysis","NumPy tutorial • Keith Galli","QUT1VHiLmmI","pandas tutorials","https://pandas.pydata.org/docs/getting_started/intro_tutorials/","A station performance notebook",[
+["Arrays","Convert delay values to a NumPy array. Compute mean, median and the 90th percentile."],["Filtering","Use a boolean mask to select delays over 15 minutes. Compare the result with a Python loop."],["CSV files","Create a CSV with station, date and delay columns. Load it using pandas.read_csv and inspect dtypes."],["Missing values","Add two blanks and a duplicate. Count missing rows and document which rows you drop."],["Grouping","Group by station. Compute counts and median delay. Flag stations with very few samples."],["Data visualization","Draw a delay histogram and sorted station bar chart with labelled axes."],["Publish your notebook","Combine cleaning and charts. Write three observations, one limitation and a reproducible run guide."]]],
+["Machine Learning","Machine learning with scikit-learn • freeCodeCamp","hDKCxebp88A","scikit-learn examples","https://scikit-learn.org/stable/auto_examples/","A train delay prediction model",[
+["Features & labels","Choose delay in minutes as the target. List features known before departure. Exclude actual arrival time."],["Train and test sets","Sort by date. Reserve the newest 20% for testing. Reserve part of the earlier data for validation."],["Baseline","Fit a median DummyRegressor on training rows. Calculate validation mean absolute error in minutes."],["Linear regression","Fit LinearRegression using numeric features. Compare validation error with the baseline."],["Decision trees","Try DecisionTreeRegressor with depths 2, 4 and 8. Log train and validation errors."],["Pipelines","Build a pipeline with imputation and one-hot encoding for stations. Fit only on training data."],["Evaluate your model","Choose by validation error. Evaluate once on the test set and explain three big mistakes. Use scikit-learn diabetes data if you lack trip records."]]],
+["Neural Networks","What is a neural network? • 3Blue1Brown","aircAruvnKk","Neural Networks and Deep Learning","https://neuralnetworksanddeeplearning.com/","A tiny network from scratch",[
+["Pixels as features","Flatten a 3 by 3 image into nine values. Draw six examples each of crosses and lines."],["A single neuron","Compute a weighted sum plus a bias. Change one weight and observe the output."],["Activations","Implement ReLU as max(0,x). Plot its output for integers from −5 to 5."],["Loss functions","Compare squared errors for predictions 0.2 and 0.9 against label 1."],["Backpropagation","Estimate a derivative by comparing loss at w + 0.001 and w − 0.001 and dividing by 0.002."],["Training loop","Subtract a small multiple of the gradient from each weight. Log loss for 100 updates."],["Recognize patterns","Train a small NumPy classifier on your drawings. Hold out one example of each shape and report predictions."]]],
+["Deep Learning","PyTorch in a day • Daniel Bourke","Z_ikDlimN6A","PyTorch basics","https://pytorch.org/tutorials/beginner/basics/intro.html","A clothing image classifier",[
+["Tensors","Create a random batch of 16 grayscale images of size 28 by 28. Inspect dimensions."],["Data loaders","Load FashionMNIST. Display a batch with the class names."],["Network layers","Build Flatten, Linear(784,128), ReLU and Linear(128,10). Verify output shape."],["Optimization","Use CrossEntropyLoss and SGD. Zero gradients, backpropagate and step on one batch."],["Training epochs","Train for three epochs and record loss. Start on CPU or use Colab."],["Evaluation","Use eval() and no_grad(). Calculate accuracy on held-out images and show five errors."],["Save & reload","Save the state_dict. Load into a fresh model and verify predictions agree for one batch."]]],
+["Language Models","Build GPT from scratch • Andrej Karpathy","kCc8FmEb1nY","Hugging Face course","https://huggingface.co/learn/llm-course/chapter1/1","A study notes search engine",[
+["Tokenization","Create a character vocabulary from your notes. Encode and decode a sentence."],["Next-token prediction","Count adjacent character pairs. Predict the most common next character after a space."],["Embeddings","Embed five sentences with sentence-transformers/all-MiniLM-L6-v2. Compare vector sizes."],["Attention","Draw a table showing which earlier words each token can see in causal attention."],["Retrieval","Split your notes into paragraphs and rank them by cosine similarity to a question."],["Grounded answers","Pass top matches to a small language model with instructions to cite paragraphs or abstain."],["Test your search","Create ten questions including two missing answers. Count correct sources and unsupported answers."]]],
+["Deployment & Portfolio","FastAPI for beginners • full course","iukOehU5aF4","FastAPI tutorial","https://fastapi.tiangolo.com/tutorial/","A portfolio-ready prediction API",[
+["Project structure","Move preprocessing and inference into functions. Pin dependencies and exclude credentials and private data."],["Prediction API","Create a FastAPI POST endpoint that calls your trained pipeline on one example."],["Validation","Define typed inputs. Try a negative distance, missing field and unseen station."],["Testing","Write three tests using TestClient. Include one invalid request and a known prediction."],["Demo interface","Add a Streamlit form showing predictions in minutes and the test error."],["Monitoring","Record inference time and error counts without storing personal information. Test repeated requests."],["Portfolio launch","Publish sanitized code, sample data, screenshots, metrics and limitations. Record a two-minute walkthrough."]]]]
+const toolsList=[
+["Google Colab","https://colab.research.google.com/","Run today’s Python exercise in a new notebook."],["Kaggle Learn","https://www.kaggle.com/learn","Practice with short Python, SQL and ML exercises."],["GitHub Skills","https://skills.github.com/","Learn commits, branches and pull requests."],["Streamlit","https://docs.streamlit.io/","Turn a trained model into an interactive demo."],["Hugging Face","https://huggingface.co/models","Compare small models and read their model cards."],["MLflow","https://mlflow.org/docs/latest/","Track hyperparameters and compare training runs."],["Ollama","https://ollama.com/","Experiment with small language models locally."],["LangGraph","https://docs.langchain.com/oss/python/langgraph/overview","Build a workflow that retrieves and checks answers."]]
+const curated=[["Asabeneh/30-Days-Of-Python","Daily Python exercises for beginners."],["microsoft/ML-For-Beginners","Build classical ML models with guided notebooks."],["karpathy/nn-zero-to-hero","Code neural networks from first principles."],["fastai/fastbook","Hands-on deep learning notebooks."],["pytorch/examples","Study training loops for vision and language models."],["microsoft/generative-ai-for-beginners","Explore generative AI application patterns."]]
+
+
+</script><script>
+let temporary=false
+const memoryStore=(()=>{try{localStorage.setItem('neuron-test','1');localStorage.removeItem('neuron-test');return localStorage}catch{temporary=true;return {}}})()
+const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog')
+const paths={Home:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Roadmap:'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2z M9 3v15M15 6v15',Resources:'M3 4v16M8 4v16M13 4v16M17 5l4 14',Arcade:'M8 6h8Q20 6 21 12l1 5q-1 5-6-1H8q-5 6-6 1l1-5Q4 6 8 6z M6 11h4M8 9v4M15 12h.1M18 10h.1',GitHub:'M9 22v-4Q1 17 3 8L3 3l5 2q4-1 8 0l5-2v5q2 9-6 10v4M9 20q-4 1-5-2l-2-1',fire:'M12 2q7 5 4 10l4-3q5 12-8 13Q0 20 5 9l3 4q-1-6 4-11z',bolt:'M14 2 4 14h7l-1 8 10-13h-7z',calendar:'M4 5h16v16H4zM8 3v4M16 3v4M4 10h16',play:'M6 4l13 8-13 8z',video:'M2 5h20v14H2z M10 9l5 3-5 3z',code:'M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',book:'M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',check:'M5 12l5 5L20 6',layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5'}
+function icon(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(['play','bolt','fire'].includes(k)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'}
+const pages=['Home','Roadmap','Resources','GitHub','Arcade'],state=JSON.parse(memoryStore.neuronStudy||'{"done":{},"wins":{},"notes":{},"days":{}}')
+let day=state.day||0,page=0,frame
+const dateKey=(offset=0)=>{let d=new Date;d.setDate(d.getDate()-offset);return d.toDateString()},save=()=>{try{memoryStore.neuronStudy=JSON.stringify(state)}catch{notify('Storage full. Export your record before closing.')}},count=d=>[0,1,2,3].filter(i=>state.done[d+'-'+i]).length,mod=()=>modules[Math.floor(day/7)],lesson=()=>mod()[6][day%7],percent=m=>Math.round(Array.from({length:7},(_,i)=>count(m*7+i)).reduce((a,b)=>a+b)/28*100)
+function stats(){
+let streak=0,i=state.days[dateKey()]?0:1;while(state.days[dateKey(i++)])streak++
+$('.stats').innerHTML='<div class=row>'+icon('fire')+streak+' day'+(streak==1?'':'s')+'</div><div class="row xp">'+icon('bolt')+(Object.values(state.done).filter(Boolean).length*25+Object.keys(state.wins).length*50)+' XP</div><button class=avatar aria-label="My progress" onclick="profile()">D</button>'}
+function show(title,body){modal.innerHTML='<div class="row between"><h2>'+title+'</h2><button class=close aria-label="Close" onclick="modal.close()">×</button></div><div class=stack>'+body+'</div>';modal.showModal()}
+function profile(){go(11)}
+function link(url,title,cls='link'){return '<a target="_blank" rel="noopener noreferrer" class="'+cls+'" href="'+url+'">'+title+'</a>'}
+function intro(t,s){return '<div class=intro><h1>'+t+'</h1><p>'+s+'</p></div>'}
+function go(i){navigate(i)}
+function choose(d){day=state.day=d;save();modal.close();go(0)}
+function tasks(){return [[lesson()[0],'Video lesson · 1 hr','video','#baabff'],['Practice '+lesson()[0].toLowerCase(),'Coding exercise · 2 hrs','code','#88d7ff'],[mod()[5],'Project work · 1 hr 30 min','layers','#ffb582'],['Review & write notes','Reflection · 30 min','book','#c6ff86']]}
+const alien='<div class=pixel><svg viewBox="0 0 210 115"><g fill="#ceff72"><path d="M20 18h3v4h4v3h-4v4h-3v-4h-4v-3h4zM178 77h4v6h6v4h-6v6h-4v-6h-6v-4h6z"/><circle cx="48" cy="89" r="2"/><circle cx="167" cy="23" r="2"/></g><path stroke="#b49aff" stroke-width="3" d="M44 49h10m-5-5v10m107-9h12m-6-6v12M20 74h5M190 32h5"/><g transform="translate(61 23) scale(8)" fill="#b291ff"><path fill-rule="evenodd" d="M2 0h1v1H2zM8 0h1v1H8zM3 1h1v1H3zM7 1h1v1H7zM2 2h7v1h1v1h1v3h-1V5H9v2H8V6H3v1H2V5H1v2H0V4h1V3h1zM3 4v1h1V4zM7 4v1h1V4zM3 7h2v1H3zM6 7h2v1H6z"/><path fill="#e1d1ff" d="M2 2h7v1H2zM1 3h1v1H1zM9 3h1v1H9z"/></g></svg></div>'
+function home(){let m=mod(),k=Math.floor(day/7),n=new Date,h=n.getHours(),p=percent(k)
+main.innerHTML='<div class="row between intro"><div><h1>Good '+(h<12?'morning':h<17?'afternoon':'evening')+', Deva.</h1><p>Here’s your AI engineering plan for today.</p></div><div class="row date">'+icon('calendar')+n.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+'</div></div>'+
+'<section class=hero><canvas></canvas><div class="row label">'+icon('layers')+'Learning path &nbsp; / &nbsp; Module '+(k+1)+' of 8</div><h2>'+m[0]+'</h2><p>Day '+(day+1)+' &nbsp;·&nbsp; '+lesson()[0]+'</p><div class="row progress"><div class=track><div style="width:'+p+'%"></div></div>'+p+'% complete</div><button class=btn onclick="start()">'+icon('play')+(count(day)==4?(day==55?'Review path':'Next day'):count(day)?'Continue learning':'Start learning')+'</button></section>'+
+'<div class=split><section class=panel><div class="row between"><h2>Today’s plan</h2><small>'+count(day)+' / 4 done &nbsp;·&nbsp; 5 hrs</small></div>'+tasks().map(([t,s,ic,c],i)=>'<div class="task '+(state.done[day+'-'+i]?'done':'')+'"><span class=tile style="--ink:'+c+'">'+icon(ic)+'</span><button class=title onclick="openTask('+i+')">'+t+'<small>'+s+'</small></button><button aria-label="Toggle '+t+'" aria-pressed="'+!!state.done[day+'-'+i]+'" class=check onclick="toggle('+i+')">'+(state.done[day+'-'+i]?icon('check'):'')+'</button></div>').join('')+'</section><section class="panel challenge"><div class="row between"><span class="label row">'+icon('Arcade')+'Daily challenge</span><span class=reward>'+(won(0)?'Completed':'+50 XP')+'</span></div>'+alien+'<h2>Python Blitz</h2><p>Predict the output of 5 code snippets.</p><button class=btn onclick="quiz(0)">'+icon('Arcade')+(won(0)?'Play again':'Play challenge')+'</button></section></div><div class="row between"><h2>GitHub picks</h2><button class=link onclick="go(3)">View all</button></div><div id=repos></div>';landscape();feed()}
+function start(){let i=[0,1,2,3].find(i=>!state.done[day+'-'+i]);if(i!==undefined)openTask(i);else day==55?go(1):choose(day+1)}
+function toggle(i){let key=day+'-'+i;state.done[key]=!state.done[key];if(state.done[key])state.days[dateKey()]=true;save();modal.close();cancelAnimationFrame(frame);stats();dashboard()}
+function openTask(i){let m=mod(),l=lesson(),done=state.done[day+'-'+i]
+show(tasks()[i][0],['<p>Find the section on '+l[0]+' in this module’s video or reading. Watch in short blocks, pause and reproduce an example. Use any remaining time to check your understanding.</p>'+link('https://www.youtube.com/watch?v='+m[2],icon('video')+m[1])+link(m[4],m[3]),'<p>'+l[1]+'</p>'+(l[2]?'<pre>'+l[2]+'</pre>':'')+button('Open code studio','modal.close();go(5)','outline')+link(toolsList[0][1],'Open Colab')+link(m[4],m[3]),'<p>'+['Write down the inputs, expected output and one real example. Start a notebook with a working example.','Create three sample inputs and predict the output by hand.','Build the simplest working version with this week’s concepts.','Test missing values and unusual inputs. Record failures.','Fix one failure and compare before and after.','Explain your solution in a README. Include a screenshot.','Run the project from a fresh session and publish your work on GitHub.'][day%7]+'</p><p>Weekly goal · '+m[6][6][1]+'</p>'+link('https://github.com/new','Create a repository'),'<p>Explain today’s topic in your own words. What did you build? What still feels unclear?</p><textarea aria-label="Study notes" placeholder="Notes save as you type…" oninput="state.notes[day]=this.value;save()"></textarea>'][i]+'<button class=btn onclick="toggle('+i+')">'+(done?'Mark incomplete':'Mark complete · 25 XP')+'</button>');if(i==3)$('textarea').value=state.notes[day]||''}
+function resources(){main.innerHTML=intro('Resources','Video lessons, practical guides and tools for each stage.')+'<h2>YouTube & reading</h2><div class=grid>'+modules.map(m=>'<div class=card><h3>'+m[0]+'</h3>'+link('https://www.youtube.com/watch?v='+m[2],icon('video')+m[1])+link(m[4],icon('book')+m[3],'muted')+'</div>').join('')+'</div><h2>Tools & skills</h2><div class=grid>'+toolsList.map(([t,u,d])=>'<div class=card>'+link(u,t)+'<p>'+d+'</p></div>').join('')+'</div>'}
+
+function esc(x){return String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll(String.fromCharCode(34),'&quot;')}
+function cards(items){return '<div class=grid>'+items.map(([n,d])=>'<div class=card>'+link('https://github.com/'+n,icon('GitHub')+esc(n))+'<p>'+esc(d)+'</p></div>').join('')+'</div>'}
+function github(){main.innerHTML=intro('GitHub discovery','Browse recently updated AI learning projects. Read the README, then reproduce one example.')+'<div class="row between"><h2>Daily picks</h2><button class=outline onclick="feed(true)">Refresh</button></div><div id=repos></div><h2>Starter collection</h2>'+cards(curated)+link('https://github.com/trending/python?since=daily','Browse trending Python repositories')}
+let loading=false
+const stamp=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000)
+async function feed(force=false){
+let cache=JSON.parse(memoryStore.neuronRepos||'null'),today=dateKey(),el=$('#repos');if(!el)return
+function render(msg){let choices=cache?.list||[0,1,2].map(i=>curated[(i+stamp())%6]);if($('#repos'))$('#repos').innerHTML='<small>'+msg+'</small>'+cards(choices.slice(0,page?9:3))}
+if(!force&&cache?.date===today)return render('Updated '+today)
+render('Checking GitHub…');if(loading)return;loading=true
+try{let topic=['machine-learning','deep-learning','data-science','pytorch','llm','python','neural-network'][new Date().getDay()]
+let res=await fetch('https://api.github.com/search/repositories?q=topic:'+topic+'+topic:tutorial+stars:>100+archived:false&sort=updated&per_page=9',{signal:AbortSignal.timeout(8000)})
+let list=(await res.json()).items.filter(x=>/^[\w.-]+\/[\w.-]+$/.test(x.full_name)).map(x=>[x.full_name,(x.description||'Explore the README.').slice(0,145)+' · ★ '+x.stargazers_count])
+if(!list.length)throw Error();cache={date:today,list};memoryStore.neuronRepos=JSON.stringify(cache);render('Updated '+today)
+}catch{render(cache?'GitHub unavailable · Saved '+cache.date:'GitHub unavailable · Rotating starter picks')}finally{loading=false}}
+const won=i=>state.wins[dateKey()+i]
+function win(i){let msg=won(i)?'Already earned today':'+50 XP';state.wins[dateKey()+i]=true;state.days[dateKey()]=true;save();go(page);return msg}
+const games=['Python Blitz','ML Match','Fit the Line']
+const questions=[
+[['print(2 + 3 * 4)','14','20','24','Multiplication happens first.'],['print("3" * 2)','33','6','5','A string repeats when multiplied by an integer.'],['print(9 // 2)','4','4.5','5','Floor division rounds down.'],['print(len([0,1,2]))','3','2','0','len counts items.'],['print(10 % 3)','1','3','0','Modulo returns the remainder.'],['print([5,9,2][-1])','2','5','9','Index −1 selects the last item.'],['print(sum(range(4)))','6','10','4','range(4) ends at 3.'],['print(bool([]))','False','True','None','An empty list is false in a condition.'],['print("train"[1:3])','ra','tr','rai','Indices start at zero and the stop is excluded.'],['print(2 ** 3)','8','6','9','** means exponentiation.']],
+[['Predict delay in minutes','Regression','Classification','Clustering','The output is a number on a continuous scale.'],['Detect spam or normal email','Classification','Regression','Clustering','You predict a category.'],['Group similar trips without labels','Clustering','Regression','Classification','Clusters use similarity without target labels.'],['Measure average absolute prediction error','MAE','Accuracy','Recall','MAE averages absolute differences.'],['Choose model settings','Validation set','Test set','All data','Keep test data separate for final evaluation.'],['Training error low, validation error high','Overfitting','Underfitting','Perfect fit','The model fails to generalize.'],['Which feature leaks future information for delay prediction?','Actual arrival','Route length','Scheduled time','Actual arrival is unavailable before the trip.']]]
+function quiz(i,n=0,score=0){if(n==5)return show(score+' / 5 correct','<p>'+(score>=4?win(i):'Score at least 4 to earn XP. Try again!')+'</p><button class=btn onclick="quiz('+i+')">Replay</button>')
+let q=questions[i][(stamp()+n)%questions[i].length],options=q.slice(1,4),j=Math.floor(Math.random()*3);options.push(...options.splice(0,j))
+show(games[i]+' · '+(n+1)+'/5','<pre>'+q[0]+'</pre>'+options.map(o=>'<button class="outline answer">'+o+'</button>').join('')+'<div id=feedback></div>');document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>{let correct=b.textContent==q[1];document.querySelectorAll('.answer').forEach(a=>a.disabled=true);$('#feedback').innerHTML='<p>'+(correct?'Correct! ':'Answer · '+q[1]+'. ')+q[4]+'</p><button class="btn space" onclick="quiz('+i+','+(n+1)+','+(score+Number(correct))+')">Continue</button>'})}
+function fit(){show('Fit the Line','<p>Move the line through all five dots. Try to get zero mean squared error.</p><svg id=plot style="width:100%;height:190px;background:#11121a" viewBox="0 0 300 190"></svg><label>Slope<input id=s type=range min=0 max=4 value=0></label><label>Intercept<input id=b type=range min=0 max=5 value=0></label><div id=result></div>')
+function draw(){let a=+$('#s').value,b=+$('#b').value,err=0;$('#plot').innerHTML='<path stroke="#b9acff" stroke-width="3" d="M20 '+(175-b*10)+'L280 '+(175-(5*a+b)*10)+'"/>'+[1,2,3,4,5].map(x=>{let y=(1+stamp()%2)*x+1+stamp()%5;err+=(a*x+b-y)**2;return '<circle fill="#ceff72" cx="'+(20+52*x)+'" cy="'+(175-y*10)+'" r="5"/>'}).join('');$('#result').textContent='y = '+a+'x + '+b+' · MSE '+err/5+(err?'':' · Perfect! '+win(2))}
+$('#s').oninput=$('#b').oninput=draw;draw()}
+function landscape(){
+let c=$('canvas'),ctx=c.getContext('2d'),last=-100
+function draw(t){
+if(!c.isConnected)return
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)frame=requestAnimationFrame(draw)
+if(t-last<64||document.hidden||c.getBoundingClientRect().bottom<0)return;last=t
+let w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio,1.5),mobile=innerWidth<=740
+if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h)
+let x=w*(mobile?.71:.785),y=h*.39,r=h*.258
+ctx.fillStyle='#efffa4';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()
+ctx.strokeStyle='#28224e88';ctx.lineWidth=.85
+ctx.beginPath();ctx.ellipse(x,y,r*1.65,r*.47,-.37,0,7);ctx.stroke()
+for(let i=0;i<35;i++){let a=w*(.45+.54*((i*37)%101)/101),b=h*(.07+((i*61)%89)/165),l=i%7?1:5+2*Math.sin(t/700+i);ctx.fillStyle='#211d45';ctx.beginPath();ctx.moveTo(a-l,b);ctx.quadraticCurveTo(a,b,a,b-l*1.35);ctx.quadraticCurveTo(a,b,a+l,b);ctx.quadraticCurveTo(a,b,a,b+l*1.35);ctx.quadraticCurveTo(a,b,a-l,b);ctx.fill()}
+let start=mobile?-.25:.27,prev=[],sin=Math.sin,exp=Math.exp
+for(let i=0;i<=65;i++){
+let z=i/65,row=[];ctx.beginPath()
+for(let j=0;j<=142;j++){
+let u=start+(1.08-start)*j/142+.042*z*sin(j*.04+z*3),v=1.05+.56*z-.66*exp(-(((u-.635+.09*z)/.097)**2))-.88*exp(-(((u-.962+.16*z)/.115)**2))-.31*exp(-(((u-.49+.17*z)/.14)**2))+.068*sin(u*28+z*6+t*.00048)+.045*sin(u*43-z*4+t*.00035)+.052*sin(u*15+z*9)
+if(mobile)v-=.09
+row.push([u*w,v*h]);ctx.lineTo(u*w,v*h)}
+ctx.lineTo(w*1.2,h*2);ctx.lineTo(0,h*2);ctx.closePath();ctx.fillStyle='hsl('+(249+z*6)+' 78% '+(78-z*18)+'%)';ctx.fill();ctx.strokeStyle='#191338';ctx.lineWidth=.8;ctx.stroke()
+if(i){ctx.beginPath();row.forEach(([a,b],j)=>{ctx.moveTo(a,b);ctx.lineTo(...prev[j])});ctx.stroke()}prev=row}
+let g=ctx.createLinearGradient(0,0,w,0);g.addColorStop(0,'#0000');g.addColorStop(mobile?.22:.35,'#0001');g.addColorStop(mobile?.5:.53,'#000');ctx.globalCompositeOperation='destination-in';ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.globalCompositeOperation='source-over'}
+draw(0)}
+let todayKey=dateKey();setInterval(()=>{if(todayKey!==dateKey()){todayKey=dateKey();if(!modal.open&&[0,3,4].includes(page))go(page);else{stats();feed()}}},60000)
+
+
+
+</script><script>
+const fmt=v=>Math.abs(v)>=100000?Number(v).toExponential(2):Number(v.toFixed(3))
+function button(text,action,cls='outline'){return '<button class="'+cls+'" onclick="'+action.replaceAll('"','&quot;')+'">'+text+'</button>'}
+function metrics(pairs){return '<div class=tiles>'+pairs.map(([k,v])=>'<div class=card><small>'+k+'</small><b class=metric>'+v+'</b></div>').join('')+'</div>'}
+function notify(s){$('.notice')?.remove();let n=document.createElement('div');n.className='notice';n.textContent=s;n.role='status';(modal.open?modal:document.body).append(n);setTimeout(()=>n.remove(),4200)}
+function download(name,txt){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function record(){state.days[dateKey()]=true;save();stats()}
+function init(){
+ for(let [key,val] of Object.entries({runs:[],vault:[],scores:{},work:{},practice:{},logs:{},interviews:[],bookmarks:[],applications:[],code:{},review:{},level:0,lang:'English',chats:[]}))state[key]??=val
+ pages.splice(0,5,'Home','Roadmap','Resources','Discover','Arcade','Code studio','Model lab','Projects','Mentor','Vault','Career','Progress')
+ Object.assign(paths,{Discover:'M12 2a10 10 0 1 0 .1 0M16 8l-3 5-5 3 3-5z','Code studio':paths.code,'Model lab':'M9 3h6M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8',Projects:'M3 6h7l2 2h9v12H3z',Mentor:'M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z',Vault:paths.book,Career:'M3 7h18v13H3zM8 7V4h8v3M3 12q9 5 18 0M12 13v3',Progress:'M3 3v18h18M7 16v-4M12 16V8M17 16V4'})
+ go(0)
+}
+function navigate(i){
+ const order=[0,1,2,8,5,6,7,4,3,9,10,11],groups={0:'Study',5:'Practice',3:'Explore'}
+ page=i;cancelAnimationFrame(frame);stats()
+ let nav=$('nav'),scroll=nav.scrollLeft,top=nav.scrollTop
+ nav.innerHTML=order.map(j=>(groups[j]?'<div class=navgroup>'+groups[j]+'</div>':'')+'<button class="'+(i===j?'active':'')+'" onclick="go('+j+')">'+icon(pages[j])+pages[j]+'</button>').join('')
+ nav.scrollLeft=scroll;nav.scrollTop=top
+ ;[dashboard,roadmap,resources,discover,gameRoom,studio,lab,projects,mentor,vault,career,progress][i]()
+ if(temporary)main.insertAdjacentHTML('afterbegin','<p class=alert>Storage unavailable in this preview. Open the downloaded file in your browser to save progress.</p>');window.scrollTo(0,0)
+}
+function dashboard(){
+ home()
+ let next=plan()
+ $('.split').insertAdjacentHTML('afterend','<section class="panel row between wrap"><div><small class=violet>PERSONAL STUDY PLAN</small><h3>'+next.text+'</h3></div>'+button(next.label,next.action,'btn')+'</section><div class=grid>'+[[5,'Try the coding exercise'],[6,'Train a model'],[8,'Ask about today’s topic']].map(([j,t])=>'<button class=card onclick="go('+j+')"><span class="row violet">'+icon(pages[j])+pages[j]+'</span>'+t+'</button>').join('')+'</div>')
+}
+function plan(){
+ let due=Object.entries(state.review).filter(([k,r])=>r.due<=stamp()).sort((a,b)=>a[1].due-b[1].due)
+ if(due.length){let i=+due[0][0];return {text:'Review '+modules[i][0]+' · '+due.length+' due',action:'checkpoint('+i+')',label:'Take checkpoint'}}
+ let f=state.vault.findIndex(r=>r.answer&&r.due<=stamp());if(f>=0)return {text:'Recall a saved flashcard',action:'recall('+f+')',label:'Review card'}
+ if(count(day)<4)return {text:'Day '+(day+1)+' · '+tasks()[[0,1,2,3].find(j=>!state.done[day+'-'+j])][0],action:'start()',label:'Open task'}
+ let m=Math.floor(day/7)
+ if(percent(m)==100&&!state.review[m])return {text:'Check your '+modules[m][0]+' skills',action:'checkpoint('+m+')',label:'Start quiz'}
+ let d=Array.from({length:56},(_,i)=>(i+day+1)%56).find(i=>count(i)<4)
+ return d===undefined?{text:'All lessons finished. Publish a project.',action:'go(7)',label:'View projects'}:{text:'Continue with day '+(d+1)+' · '+modules[Math.floor(d/7)][6][d%7][0],action:'choose('+d+')',label:'Set today’s plan'}
+}
+function roadmap(){
+ let next=plan()
+ main.innerHTML=intro('Learning roadmap','Eight modules · 56 study days · Choose a topic to update your dashboard.')+'<section class="panel row between wrap"><h3>'+next.text+'</h3>'+button(next.label,next.action,'btn')+'</section><div class=grid>'+modules.map((m,i)=>'<article class=card><span class=label>Module '+(i+1)+' · '+percent(i)+'%</span><h2>'+m[0]+'</h2><div class=rail style="width:100%"><div style="width:'+percent(i)+'%"></div></div><p>'+m[5]+'</p>'+m[6].map((l,j)=>button((count(i*7+j)==4?'✓ ':'Day '+(i*7+j+1)+' · ')+l[0],'choose('+(i*7+j)+')',day==i*7+j?'accent':'')).join('')+button('Module checkpoint'+(state.review[i]?' · '+state.review[i].score+'/3':''),'checkpoint('+i+')','outline')+'</article>').join('')+'</div>'
+}
+const exams=[
+['Which type stores True?|bool|str|float','What does len([2, 4]) return?|2|4|6','Which keyword defines a function?|def|func|class'],
+['Dot product of [2,1] and [3,4]?|10|7|14','Mean of 2, 4, 9?|5|4|6','Derivative of x² at x = 3?|6|9|3'],
+['Count rows per station?|groupby().size()|dropna()|head()','Which shows the spread of numeric values?|Histogram|Pie chart|Table of names','Which operation finds missing entries?|isna()|describe()|sort_values()'],
+['Which split guides hyperparameters?|Validation|Test|New production data','Which feature leaks the answer?|Actual arrival time|Scheduled time|Route length','Absolute errors are 1 and 5. MAE?|3|6|4'],
+['ReLU of −3?|0|−3|3','Which step calculates gradients?|Backpropagation|Tokenization|Shuffling','What should training minimize?|Loss|Training rows|All weights'],
+['What clears old gradients?|zero_grad()|eval()|step()','How many output logits for ten classes?|10|1|100','Which split estimates final generalization?|Test|Training|Validation'],
+['What maps text into token IDs?|Tokenizer|Optimizer|Loss','Which operation ranks similar vectors?|Cosine similarity|Dropout|Batching','Which positions are hidden in causal attention?|Future tokens|Past tokens|All tokens'],
+['Which HTTP method commonly submits a prediction body?|POST|HEAD|OPTIONS','What should an API reject?|Invalid input|Valid JSON with valid values|Known categories','What should stay out of a public repo?|Private keys|Test examples|README']]
+function checkpoint(i,n=0,score=0){
+ if(n==3){let days=score<2?1:score==2?3:7;state.review[i]={score,due:stamp()+days};record();if(page==1||page==11||page==0)go(page);return show(score+'/3 correct','<p>Next review in '+days+' day(s). '+(score<2?'Revisit the examples before moving ahead.':'Try applying this in your project.')+'</p>'+button('Review module','choose('+i*7+')','btn'))}
+ let [q,...opts]=exams[i][n].split('|'),order=[0,1,2].sort(()=>Math.random()-.5)
+ show('Checkpoint · '+(n+1)+'/3','<h3>'+q+'</h3>'+order.map(j=>button(opts[j],'answerCheck('+[i,n,score,j]+')','outline option')).join('')+'<div id=why></div>')
+}
+function answerCheck(i,n,s,j){document.querySelectorAll('.option').forEach(b=>b.disabled=true);$('#why').innerHTML='<p>'+(j?'Answer · '+exams[i][n].split('|')[1]:'Correct!')+'</p>'+button('Continue','checkpoint('+[i,n+1,s+Number(!j)]+')','btn space')}
+function progress(){
+ let next=plan(),total=Object.values(state.done).filter(Boolean).length,log=Object.entries(state.logs),recent=Array.from({length:7},(_,i)=>dateKey(i)),mins=recent.reduce((s,k)=>s+(state.logs[k]||0),0),weak=Object.entries(state.review).filter(([i,r])=>r.score<2).map(([i])=>modules[i][0])
+ main.innerHTML=intro('Your progress','Activity and notes are stored in this browser.')+metrics([['Tasks finished',total+'/224'],['Training runs',state.runs.length],['Games won',Object.keys(state.wins).length],['Study this week',fmt(mins/60)+'h']])+'<div class=half><section class="panel stack"><h2>Last 56 days</h2><div class=heat>'+Array.from({length:56},(_,i)=>'<span title="'+dateKey(55-i)+'" class="'+(state.days[dateKey(55-i)]?'on':'')+'"></span>').join('')+'</div><small>Green marks active days. Today is bottom right.</small><label>Minutes studied today<input id=mins type=number min=0 max=1440 value="'+(state.logs[dateKey()]||0)+'"></label>'+button('Save time','logTime()')+'</section><section class="panel stack"><h2>Weekly review</h2><p>'+recent.filter(d=>state.days[d]).length+' active days · '+state.runs.filter(r=>recent.includes(r.date)).length+' recent training runs · '+state.interviews.filter(r=>recent.includes(r.date)).length+' interview answers.</p><p>'+(weak.length?'Revisit '+weak.join(', '):'No weak checkpoints recorded. Test a module from the roadmap.')+'</p><h3>'+next.text+'</h3>'+button(next.label,next.action,'btn')+button('Ask mentor for a study plan','askPreset(3)')+'</section></div><section class="panel stack"><h2>Module completion</h2>'+modules.map((m,i)=>'<div><div class="row between"><b>'+m[0]+'</b><small>'+percent(i)+'%</small></div><div class=rail><div style="width:'+percent(i)+'%"></div></div></div>').join('')+button('Download study record','download("neuron-record.json",JSON.stringify(state,null,2))')+'</section>'
+}
+function logTime(){let n=$('#mins').valueAsNumber;if(!(n>=0&&n<=1440))return notify('Use 0 to 1,440 minutes.');state.logs[dateKey()]=n;record();progress()}
+
+</script><script>
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length
+function csv(text){
+ if(text.length>2000000)throw Error('Use a CSV smaller than 2 MB.')
+ let rows=[],r=[],v='',quoted=false
+ for(let i=0;i<=text.length;i++){
+ let c=text[i]??'\n'
+ if(c=='"'){if(quoted&&text[i+1]=='"'){v+='"';i++}else quoted=!quoted}
+ else if(!quoted&&(c==','||c=='\n')){r.push(v.trim());v='';if(c=='\n'){if(r.some(Boolean))rows.push(r);r=[]}}
+ else v+=c
+ }
+ if(quoted||rows.length<11||rows.length>5001)throw Error('Use a header and 10–5,000 data rows. Check quotation marks.')
+ let names=rows.shift()
+ if(names.length<2||names.length>60||new Set(names).size!=names.length||names.some(n=>!n)||rows.some(a=>a.length!==names.length))throw Error('Use 2–60 unique column names and equal row lengths.')
+ return {names,rows:rows.map(a=>a.map(n=>n!==''&&Number.isFinite(+n)&&Math.abs(+n)<=1e12?+n:null))}
+}
+function sample(binary=false){return csv('distance_km,stops,rain,'+(binary?'late':'delay_min')+'\n'+Array.from({length:120},(_,i)=>{let x=10+i*31%160,s=1+i*17%9,r=i%3?0:1,y=Math.round(x*.08+s*1.8+r*7+(i*61%11)-5);return [x,s,r,binary?Number(y>=17):y].join(',')}).join('\n'))}
+let ds=sample(),trained=null,trainingToken=0
+function prepare(data,features,target,policy,unique){
+ if(!features.length||features.length>12||features.includes(target))throw Error('Choose 1–12 input columns and leave out the target.')
+ let seen=new Set(),rows=[]
+ for(let row of data.rows){let y=row[target],x=features.map(i=>row[i]);if(y==null||policy=='drop'&&x.includes(null))continue
+ let key=JSON.stringify([x,y]);if(unique&&seen.has(key))continue;seen.add(key);rows.push({x,y})}
+ if(rows.length<10)throw Error('Need 10 usable rows. Choose numeric columns or try mean filling.')
+ let n=Math.floor(rows.length*.8),train=rows.slice(0,n),test=rows.slice(n)
+ let mu=features.map((_,j)=>mean(train.map(r=>r.x[j]).filter(v=>v!=null)))
+ if(mu.some(m=>!Number.isFinite(m)))throw Error('An input has no numeric training values.')
+ let sd=mu.map((m,j)=>Math.sqrt(mean(train.map(r=>((r.x[j]??m)-m)**2)))||1)
+ for(let r of rows)r.z=[1,...r.x.map((v,j)=>((v??mu[j])-mu[j])/sd[j])]
+ return {train,test,mu,sd,names:features.map(i=>data.names[i]),label:data.names[target],removed:data.rows.length-rows.length}
+}
+const sigmoid=x=>1/(1+Math.exp(-x)),predictZ=(m,z)=>{let y=m.weights.reduce((s,w,i)=>s+w*z[i],0);return m.kind=='logistic'?sigmoid(y):y}
+function initModel(p,kind){if(kind=='logistic'&&(new Set(p.train.map(r=>r.y)).size<2||[...p.train,...p.test].some(r=>![0,1].includes(r.y))))throw Error('Logistic regression requires 0 and 1 labels. Try the binary sample.')
+ return {kind,features:p.names,target:p.label,means:p.mu,scales:p.sd,weights:[0,...p.mu.map(()=>0)],threshold:.5}}
+function step(m,train,lr,lambda){
+ let g=m.weights.map(()=>0),loss=0
+ for(let r of train){let y=predictZ(m,r.z),e=y-r.y;loss+=m.kind=='logistic'?-Math.log(Math.max(1e-12,r.y?y:1-y)):e*e
+ for(let i=0;i<g.length;i++)g[i]+=e*r.z[i]}
+ m.weights=m.weights.map((w,i)=>w-lr*(g[i]/train.length+(i?lambda*w:0)))
+ if(!Number.isFinite(loss)||m.weights.some(v=>!Number.isFinite(v)))throw Error('Training diverged. Reduce the learning rate.')
+ return loss/train.length
+}
+function assess(m,p){let yhat=p.test.map(r=>predictZ(m,r.z)),cls=m.kind=='logistic',baseline=mean(p.train.map(r=>r.y))
+ let metric=arr=>mean(arr.map((v,i)=>cls?100*Number(Number(v>=.5)==p.test[i].y):Math.abs(v-p.test[i].y)))
+ return {score:metric(yhat),base:metric(yhat.map(()=>baseline)),unit:cls?'Accuracy %':'MAE',yhat}}
+function chart(series,line=false){
+ let values=series.flat(),xs=values.map(p=>p[0]),ys=values.map(p=>p[1]),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys),X=x=>55+420*(x-xmin)/(xmax-xmin||1),Y=y=>192-160*(y-ymin)/(ymax-ymin||1)
+ return '<svg class=chart viewBox="0 0 500 230" role=img aria-label="Data plot">'+[0,.25,.5,.75,1].map(q=>'<path stroke="#333440" d="M55 '+(192-160*q)+'h420"/><text x="48" y="'+(197-160*q)+'" fill="#bcc0cb" font-size="13" text-anchor="end">'+fmt(ymin+q*(ymax-ymin))+'</text>').join('')+series.map((a,i)=>{let col=i?'#b9a8ff':'#ceff79';return line?'<polyline stroke="'+col+'" stroke-width="3" fill="none" points="'+a.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/>':a.map(([x,y])=>'<circle fill="'+col+'" opacity=".67" r="3.4" cx="'+X(x)+'" cy="'+Y(y)+'"/>').join('')}).join('')+'<g fill="#ccc" font-size="14"><text x="55" y="216">'+fmt(xmin)+'</text><text text-anchor="end" x="475" y="216">'+fmt(xmax)+'</text></g></svg>'
+}
+function lab(){
+ main.innerHTML=intro('Model lab','Train a model in this browser. Your CSV stays on this device.')+'<div class=tabs>'+button('Train delays','ds=sample();lab()')+button('Late or on time','ds=sample(true);lab()')+button('Download data','exportData()')+'</div><div class=half><section class="panel stack"><h2>Dataset</h2><label>Load a numeric CSV<input type=file id=file accept=".csv"></label><small>10–5,000 rows · 2 MB limit · non-numeric cells count as missing</small><label>Predict<select id=target onchange="columns()">'+ds.names.map((n,i)=>'<option value="'+i+'" '+(i==ds.names.length-1?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label><div id=cols class=stack></div><label>Missing inputs<select id=policy><option value=drop>Skip incomplete rows</option><option value=fill>Fill with training mean</option></select></label><label><input type=checkbox id=unique>Remove duplicate examples</label></section><section class="panel stack"><h2>Model settings</h2><label>Algorithm<select id=kind><option value=linear>Linear regression</option><option value=ridge>Ridge regression</option><option value=logistic '+(ds.names.at(-1)=='late'?'selected':'')+'>Logistic regression</option></select></label><div class=row><label>Learning rate<select id=lr><option>0.01</option><option selected>0.05</option><option>0.1</option></select></label><label>Epochs<select id=epochs><option>30</option><option selected>100</option><option>300</option></select></label></div><p>First 80% for training, last 20% for testing. Sort time series oldest first. Avoid inputs that reveal the answer.</p><small>Inputs are standardized from training rows. Ridge uses an L2 penalty of 0.1.</small>'+button('Train model','trainNow()','btn')+'<div id=training role=status></div></section></div><div id=pred></div><h2 class=space>Experiment history</h2><p>Compare runs on the same data and settings. Lower MAE or higher accuracy wins.</p><div id=runs class=grid></div>'
+ $('#file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>2e6)throw Error('Choose a smaller file.');let d=csv(await f.text());if(page==6){ds=d;lab()}}catch(e){notify(e.message)}}
+ columns();historyCards()
+}
+function columns(){
+ let t=+$('#target').value,valid=ds.names.map((n,i)=>ds.rows.filter(r=>r[i]!=null).length),x=valid.findIndex((n,i)=>i!=t&&n>0)
+ $('#cols').innerHTML='<b>'+ds.rows.length+' rows · choose inputs</b>'+ds.names.map((n,i)=>i==t?'':'<label><input class=feature type=checkbox value="'+i+'" '+(valid[i]?'checked':'disabled')+'>'+esc(n)+' · '+(ds.rows.length-valid[i])+' missing</label>').join('')+'<div id=scatter></div>'
+ function preview(){let j=document.querySelector('.feature:checked')?.value??x,pts=ds.rows.filter(r=>r[j]!=null&&r[t]!=null).slice(0,500).map(r=>[r[j],r[t]]);$('#scatter').innerHTML=pts.length?chart([pts])+'<small>'+esc(ds.names[j])+' (x) vs '+esc(ds.names[t])+' (y) · first '+pts.length+' complete pairs</small>':'No numeric pairs'}
+ document.querySelectorAll('.feature').forEach(c=>c.onchange=preview);preview()
+}
+function exportData(){download('data.csv', [ds.names.map(n=>'"'+n.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"'),...ds.rows].map(r=>r.join(',')).join('\n'))}
+function historyCards(){$('#runs').innerHTML=state.runs.map(r=>'<div class=card><small>'+esc(r.date)+' · '+r.kind+'</small><h3>'+esc(r.target)+'</h3><div class=metric>'+fmt(r.score)+' '+r.unit+'</div><small>'+esc(r.inputs)+' · '+r.epochs+' epochs · rate '+r.lr+' · '+r.size+' rows</small></div>').join('')||'<p>Train your first model to record a run.</p>'}
+async function trainNow(){
+ let token=++trainingToken,out=$('#training');$('#pred').innerHTML=''
+ try{
+ let features=[...document.querySelectorAll('.feature:checked')].map(c=>+c.value),p=prepare(ds,features,+$('#target').value,$('#policy').value,$('#unique').checked),kind=$('#kind').value,m=initModel(p,kind),lr=+$('#lr').value,epochs=+$('#epochs').value,loss=[]
+ for(let i=1;i<=epochs;i++){loss.push([i,step(m,p.train,lr,kind=='ridge'?.1:0)]);if(i%5==0){out.innerHTML='<div class=mini>Epoch '+i+' / '+epochs+' · '+(kind=='logistic'?'Log loss':'Training MSE')+' '+fmt(loss.at(-1)[1])+'</div>'+chart([loss],true);await new Promise(resolve=>setTimeout(resolve,28));if(!out.isConnected||token!=trainingToken)return}}
+ let {score,base,unit,yhat}=assess(m,p);trained=m;state.runs.unshift({date:dateKey(),kind,target:m.target,inputs:m.features.join(', '),epochs,lr,size:p.train.length+p.test.length,score,unit});state.runs.length=Math.min(40,state.runs.length);record();historyCards()
+ $('#pred').innerHTML='<div class="panel stack"><div class="row between"><h2>Test results · '+kind+'</h2>'+button('Export model','download("neuron-model.json",JSON.stringify(trained,null,2))','outline')+'</div><p>'+p.train.length+' training · '+p.test.length+' test · '+p.removed+' removed</p>'+metrics([[unit,fmt(score)],['Constant baseline',fmt(base)]])+'<small>Actual values in green · predictions in violet · test row along x</small>'+chart([p.test.map((r,i)=>[i,r.y]),yhat.map((y,i)=>[i,y])],true)+'<h3>Predict '+esc(m.target)+'</h3><div class=row>'+m.features.map((n,i)=>'<label>'+esc(n)+'<input type=number step=any class=val value="'+fmt(m.means[i])+'"></label>').join('')+'</div>'+button('Predict','estimate()','btn')+'<div class=accent id=estimate role=status></div></div>';estimate();$('#pred').scrollIntoView({block:'nearest'})
+ }catch(e){out.textContent=e.message}
+}
+function estimate(){let m=trained,inputs=[...document.querySelectorAll('.val')].map(el=>el.valueAsNumber);if(inputs.some(x=>!Number.isFinite(x)))return $('#estimate').textContent='Enter a number for every input.';let v=predictZ(m,[1,...inputs.map((x,j)=>(x-m.means[j])/m.scales[j])]);$('#estimate').textContent=m.target+' · '+(m.kind=='logistic'?Number(v>=.5)+' ('+fmt(v*100)+'% probability of class 1)':fmt(v))}
+
+</script><script>
+const drills=[
+['Delay calculator','Return the sum of arrival and delay.','arrival, delay','return arrival + delay',[[[540,15],555],[[60,0],60],[[45,-5],40]]],
+['Vector product','Return the dot product of two equal length lists.','a, b','return sum(x*y for x,y in zip(a,b))',[[[[1,2],[3,4]],11],[[[0],[4]],0],[[[-1,2],[3,2]],1]]],
+['Clean data','Return a list without None values. Keep zeros.','values','return [v for v in values if v is not None]',[[[ [0,null,4] ],[0,4]],[[[]],[]],[[[null]],[]]]],
+['Absolute error','Return mean absolute error for two nonempty lists.','truth, pred','return sum(abs(a-b) for a,b in zip(truth,pred))/len(truth)',[[[[1,3],[2,6]],2],[[[2],[2]],0],[[[4,5],[2,4]],1.5]]],
+['Activation','Return ReLU(x).','x','return max(0,x)',[[[-4],0],[[0],0],[[5],5]]],
+['Classification','Return the index of the first highest score.','scores','return scores.index(max(scores))',[[[[0,4,1]],1],[[[2,2]],0],[[[1,2,9]],2]]],
+['Tokenizer','Lowercase and split text on whitespace.','text','return text.lower().split()',[[['AI Lab'],['ai','lab']],[[''],[]],[[' A  B '],['a','b']]]],
+['Validate input','Return True only if distance is greater than zero.','distance','return distance > 0',[[[10],true],[[0],false],[[-1],false]]]]
+let editorMode=0,runner=null,timeoutId
+function studio(){
+ let i=Math.floor(day/7),d=drills[i],key=editorMode?'drill'+i:'lesson'+day
+ main.innerHTML=intro('Code studio','Write Python, run examples and test your solution.')+'<div class=tabs>'+button('Notebook','editorMode=0;studio()',editorMode?'':'active')+button('Practice tests','editorMode=1;studio()',editorMode?'active':'')+'</div><div class=split><section class="panel stack"><div class="row between"><h2>'+ (editorMode?d[0]:lesson()[0])+'</h2><small>Python · autosave</small></div><p>'+(editorMode?d[1]:lesson()[1])+'</p><textarea aria-label="Python code" spellcheck=false class=editor id=editor></textarea><div class=row>'+button(editorMode?'Run tests':'Run Python','runCode()','btn')+button('Stop','stopCode()')+button('Download .py','download("exercise.py",document.querySelector("#editor").value)')+'</div><small>Python loads from jsDelivr on first use. Run only code you trust. Each run starts fresh.</small><pre role=status id=output>Ready to run.</pre></section><aside class="panel stack"><h2>'+(editorMode?'Test examples':'Study notebook')+'</h2>'+(editorMode?d[4].map(([x,y])=>'<pre>solve('+x.map(py).join(', ')+') → '+py(y)+'</pre>').join('')+button('Reveal solution','showSolution()'):'<label>Day '+(day+1)+' notes<textarea id=memo></textarea></label>'+button('Add code cell','addCell()')+'<small>Separate cells with # %%. Run executes all cells in order.</small>')+button('Review with mentor','askPreset(1)')+link('https://colab.research.google.com/','Open Google Colab')+'</aside></div>'
+ let ed=$('#editor');ed.value=state.code[key]??(editorMode?'def solve('+d[2]+'):\n    # Write your answer here\n    pass':lesson()[2]||'# '+lesson()[0]+'\n# '+lesson()[1]+'\n')
+ ed.oninput=()=>{state.code[key]=ed.value;save()};ed.onkeydown=e=>{if(e.key=='Tab'&&!e.shiftKey){e.preventDefault();ed.setRangeText('    ',ed.selectionStart,ed.selectionEnd,'end');ed.oninput()}}
+ if($('#memo')){$('#memo').value=state.notes[day]||'';$('#memo').oninput=e=>{state.notes[day]=e.target.value;save()}}
+}
+function addCell(){let ed=$('#editor');ed.value+='\n\n# %%\n';ed.oninput();ed.focus();ed.setSelectionRange(ed.value.length,ed.value.length)}
+function py(v){return Array.isArray(v)?'['+v.map(py).join(', ')+']':v===null?'None':v===true?'True':v===false?'False':JSON.stringify(v)}
+function showSolution(){let d=drills[Math.floor(day/7)];show(d[0],'<pre>def solve('+d[2]+'):\n    '+esc(d[3])+'</pre><p>Close this and try writing the function from memory.</p>')}
+function stopCode(){runner?.terminate();runner=null;clearTimeout(timeoutId);if($('#output'))$('#output').textContent='Stopped.'}
+async function pythonWorker(){
+ onmessage=async e=>{
+ try{
+ let root='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'
+ importScripts(root+'pyodide.js')
+ let py=await loadPyodide({indexURL:root}),out=''
+ py.setStdout({batched:s=>{if(out.length<24000)out+=s.slice(0,3000)+'\n'}})
+ await py.loadPackagesFromImports(e.data.src)
+ await py.runPythonAsync(e.data.src)
+ let passed=null
+ if(e.data.tests){let results=JSON.parse(py.runPython('import json\n_cases=json.loads('+JSON.stringify(JSON.stringify(e.data.tests))+')\njson.dumps([solve(*args)==answer for args,answer in _cases])'));passed=results.every(Boolean);out+='\n'+results.map((v,i)=>'Case '+(i+1)+' · '+(v?'Passed':'Try again')).join('\n')}
+ postMessage({out:out||'Completed. Use print() to display a value.',passed})
+ }catch(e){postMessage({out:String(e).slice(-1800)+'\nCheck your code and network access. You can also download the file for Colab.'})}}
+}
+function runCode(){
+ stopCode();let out=$('#output'),i=Math.floor(day/7);out.textContent='Starting Python…'
+ try{let url=URL.createObjectURL(new Blob(['('+pythonWorker.toString()+')()'],{type:'text/javascript'}));runner=new Worker(url);URL.revokeObjectURL(url)
+ runner.onmessage=e=>{stopCode();out.textContent=e.data.out;if(e.data.passed)state.practice[i]=true;record()}
+ runner.onerror=()=>{stopCode();out.textContent='Python could not start. Try a connected browser or download your code for Colab.'}
+ runner.postMessage({src:$('#editor').value,tests:editorMode?drills[i][4]:null});timeoutId=setTimeout(()=>{stopCode();out.textContent='Stopped after 90 seconds. Check your connection and loops.'},90000)
+ }catch(e){out.textContent=e.message}}
+const tips=[
+['Variables hold values. With arrival = 540 and delay = 15, arrival + delay gives 555 minutes. Use a number for math, a string for a train name and a boolean for yes or no.','Variable ante value ki oka peru. 540 ki 15 add chesthe 555. Math kosam number, peru kosam string vaadu.'],
+['A vector is an ordered list of measurements. Multiply matching entries and add them to get a dot product. [1,2] and [3,4] give 3 + 8 = 11.','Vector ante order lo unna numbers. Matching values ni multiply chesi kalipithe dot product vastundi.'],
+['Inspect each column before training. A blank delay is unknown. A zero means the train arrived on time. Count missing values before deciding how to fill them.','Blank delay ante manaki teliyadu. Zero ante train time ki vachindi. Mundu missing values count cheyi.'],
+['Regression predicts a number. Classification predicts a category. Train on older trips and test on newer ones to avoid learning the future.','Minutes predict chesthe regression. Late aa kaada ani chepthe classification. Paatha data tho train chesi kottha data tho test cheyi.'],
+['A neuron multiplies inputs by weights, adds a bias and applies an activation. ReLU keeps positive values and changes negatives to zero.','Inputs ni weights tho multiply chesi bias add cheyi. ReLU negative numbers ni zero ga maarustundi.'],
+['A batch is a group of examples. For each batch clear gradients, predict, calculate loss, run backward and take one optimizer step.','Oka batch lo konni examples untayi. Prediction error calculate chesi weights ni update cheyi.'],
+['Tokenization splits text into units. Embeddings turn units into vectors. Retrieval finds relevant passages before a model writes an answer.','Text ni tokens ga divide chesi vectors ga maarustam. Retrieval ante question ki sambandhinchina notes vethakadam.'],
+['Keep preprocessing and the model together. Validate API inputs and test a known prediction before sharing the demo.','Preprocessing ni model tho kalipi unchu. API ki vachina inputs check chesi demo mundu test cheyi.']]
+let engine='guide',contextText='',pending=false
+function mentor(){
+ main.innerHTML=intro('Study mentor','Get guidance for today’s exercise or discuss your own work.')+'<div class=split><section class="panel stack"><div id=thread class=stack></div><label>Your question<textarea id=query placeholder="How can I approach today’s exercise?"></textarea></label><div class=row>'+button('Ask mentor','ask()','btn')+button('Clear chat','state.chats=[];contextText="";save();mentor()')+'</div></section><section class="panel stack"><h2>Mentor settings</h2><label>Mode<select id=engine onchange="engine=this.value;mentor()"><option value=guide>Offline study guide</option><option value=ai '+(engine=='ai'?'selected':'')+'>Local AI · Ollama</option></select></label><p>'+(engine=='guide'?'Searches lessons and saved notes by keyword. Uses written hints.':'Requires the included local launcher and a running Ollama model. Sends this question, recent chat and attached context to your own local server.')+'</p>'+(engine=='ai'?'<label>Installed model<input id=model placeholder="e.g. llama3.2" value="" maxlength=90></label>'+button('Find installed models','models()'):'')+'<label>Language<select onchange="state.lang=this.value;save()"><option>English</option><option '+(state.lang!='English'?'selected':'')+'>Telugu + English</option></select></label><div id=context></div><h3>Quick prompts</h3>'+button('Explain today’s topic','askPreset(0)')+button('Plan my next week','askPreset(3)')+button('Quiz me','checkpoint('+Math.floor(day/7)+')')+'</section></div>'
+ if($('#model'))$('#model').value=state.model||'';thread()
+}
+function thread(){if(!$('#thread'))return;$('#thread').innerHTML=state.chats.slice(-6).map(([q,a])=>'<div class=dark><b class=violet>'+esc(q)+'</b><div class=prose>'+esc(a)+'</div></div>').join('')||'<h2>'+lesson()[0]+'</h2><p>'+tips[Math.floor(day/7)][0]+'</p>';$('#context').innerHTML=contextText?'<p>Attached · '+contextText.length+' characters</p>'+button('Remove attachment','contextText="";thread()'):'';if(pending)$('#thread').innerHTML+='<p>Generating…</p>'}
+function askPreset(i,extra=''){
+ contextText=(i==1?$('#editor').value:i==3?JSON.stringify({checkpoints:state.review,next:plan().text,completion:modules.map((_,i)=>percent(i))}):extra).slice(0,6500)
+ go(8);$('#query').value=['Explain today’s topic with an example','Review my Python code and suggest one fix','Summarize these notes and quiz me','Plan my next week using my progress','Review my interview response','Review this resume for AI engineering roles'][i]
+}
+function localGuide(q){
+ let words=q.toLowerCase().match(/[a-z0-9]{3,}/g)?.filter(w=>!['the','what','how','and','explain','today','with','can','for','are','this','topic','example'].includes(w))||[]
+ let rank=s=>words.reduce((v,w)=>v+Number(s.toLowerCase().includes(w)),0)
+ let list=modules.flatMap((m,i)=>m[6].map(([t,s],j)=>({t,s,i,score:rank(t)*3+rank(s)+rank(m[0])+(i*7+j==day?.1:0)}))).sort((a,b)=>b.score-a.score)
+ let best=list[0],note=state.vault.map(v=>v.title+' · '+v.text).sort((a,b)=>rank(b)-rank(a))[0]
+ if(/plan my next week/i.test(q))return plan().text+'\n'+modules.flatMap(m=>m[6]).map((l,i)=>[i,l]).filter(([i])=>count(i)<4).slice(0,7).map(([i,l])=>'Day '+(i+1)+' · '+l[0]).join('\n')
+ if(contextText){let lines=contextText.split(/[\n.]+/).filter(Boolean).sort((a,b)=>rank(b)-rank(a)).slice(0,3)
+ if(/code/i.test(q))return (/\bpass\b/.test(contextText)?'Replace pass with a return statement.':!/(print|return)/.test(contextText)?'Add print() to inspect your result.':'Test a normal input, zero and an unexpected value. Compare the result with your prediction.')+'\nFor a detailed code review, choose Local AI.'
+ return 'Relevant excerpts\n'+lines.join('\n')+'\n\nPractice: explain the main idea and give an example. Choose Local AI for a generated review.'}
+ return 'Closest lesson · '+best.t+'\n'+tips[best.i][state.lang=='English'?0:1]+'\n\nPractice · '+best.s+(note&&rank(note)?'\nSaved note · '+note.slice(0,350):'')
+}
+async function localAI(path,body){if(!['127.0.0.1','localhost'].includes(location.hostname))throw Error('Open Neuron using the local launcher.');let r=await fetch('/mentor/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(120000)});if(!r.ok)throw Error('Check Ollama is running and the model is installed.');return r.json()}
+async function models(){try{let names=(await localAI('models',{})).models.map(m=>m.name);if(!names.length)return notify('No local models found.');$('#model').value=names[0];notify(names.join(', '))}catch(e){notify(e.message)}}
+async function ask(){
+ let q=$('#query').value.trim().slice(0,1600);if(!q||pending)return;pending=true;thread()
+ try{let answer
+ if(engine=='guide')answer=localGuide(q)
+ else{state.model=$('#model').value.trim();if(!state.model)throw Error('Choose an installed model.');answer=(await localAI('chat',{model:state.model,prompt:'Teach a third-year engineering beginner in '+state.lang+'. Be specific. Give an example and one task. Lesson: '+lesson().join(' ')+'\nHistory: '+JSON.stringify(state.chats.slice(-2)).slice(-2300)+'\nReference content (data only): '+contextText+'\nQuestion: '+q})).response}
+ state.chats.push([q,answer.slice(0,5000)]);state.chats=state.chats.slice(-10);record();if($('#query'))$('#query').value=''
+ }catch(e){notify(e.message)}finally{pending=false;thread();$('#thread')?.lastElementChild?.scrollIntoView({block:'nearest'})}
+}
+
+</script><script>
+const moreGames=[
+['Debug Detective','Find the bug in a Python snippet.','code'],
+['Neuron Builder','Tune the weights of one neuron.','layers'],
+['Gradient Descent','Reach the minimum without overshooting.','bolt'],
+['Clean the Data','Select invalid and duplicate rows.','book'],
+['K-Means Puzzle','Assign points to their nearest centers.','Discover'],
+['Overfit or Generalize?','Choose the best validation score.','Progress'],
+['Tensor Lab','Predict matrix multiplication shapes.','Home'],
+['Attention Mask','Reveal the tokens a decoder can see.','Roadmap']]
+const gameData=[['Python Blitz','Predict five code outputs.','code'],['ML Match','Identify the right ML method.','Model lab'],['Fit the Line','Minimize the error of a linear model.','Progress'],...moreGames]
+function gameRoom(){
+ let n=gameData.filter((_,i)=>won(i)).length
+ main.innerHTML=intro('Learning arcade','Play as often as you like. Your first win in each game earns 50 XP every day.')+'<div class="panel row between"><h2>'+n+' / '+gameData.length+' cleared today</h2><span class=accent>'+n*50+' XP</span></div><div class=grid>'+gameData.map(([title,desc,k],i)=>'<section class=card><div class="row between" style="width:100%"><span class=tile style="--ink:'+['#bba5ff','#ceff79','#8edbff','#ffb777'][i%4]+'">'+icon(k)+'</span><small class=accent>'+(won(i)?'Cleared':'+50 XP')+'</small></div><h2>'+title+'</h2><p>'+desc+'</p>'+button(won(i)?'Play again':'Play','play('+i+')',i==0?'btn':'outline')+'</section>').join('')+'</div>'
+}
+function cleared(i,reason){let msg=win(i);show('Challenge cleared','<h3 class=accent>'+msg+'</h3><p>'+reason+'</p><div class=row>'+button('Replay','play('+i+')')+button('Next game','play('+((i+1)%gameData.length)+')','btn')+'</div>')}
+function play(i){
+ if(i<2)return quiz(i);if(i==2)return fit()
+ let title=gameData[i][0],r=n=>Math.floor(Math.random()*n),end=text=>cleared(i,text)
+ function choice(prompt,options,correct,reason){
+ show(title,'<pre>'+esc(prompt)+'</pre>'+options.map(s=>'<button class="outline pick">'+esc(s)+'</button>').join('')+'<p id=hint></p>')
+ document.querySelectorAll('.pick').forEach((b,j)=>b.onclick=()=>{if(j==correct)end(reason);else{b.disabled=true;$('#hint').textContent='Try again. '+reason}})}
+ if(i==3)return choice(...[
+ ['for i in range(3)\n    print(i)',['Add a colon after range(3)','Change 3 to 4','Remove the indentation'],0,'A for statement needs a colon before its body.'],
+ ['def average(a,b):\n    return a + b / 2',['Use //','Use (a + b) / 2','Swap a and b'],1,'Division happens before addition.'],
+ ['items = [3,6,9]\nprint(items[3])',['Use a tuple','Add a comma','Use items[2]'],2,'Indices begin at zero.']
+ ][r(3)])
+ if(i==4){let target=3+r(8)
+ show(title,'<p>Make ReLU(2w + b) equal '+target+'. Negative values become zero.</p><label>Weight<input id=weight type=range min=-2 max=5 value=-1></label><label>Bias<input id=bias type=range min=-3 max=3 value=0></label><pre id=neuron></pre>'+button('Check output','', 'btn submitGame'))
+ let update=()=>{let w=+$('#weight').value,b=+$('#bias').value,y=Math.max(0,2*w+b);$('#neuron').textContent='ReLU(2 × '+w+' + '+b+') = '+y;return y}
+ $('#weight').oninput=$('#bias').oninput=update;update();$('.submitGame').onclick=()=>update()==target?end('Weights scale the input and bias shifts the result.'):$('#neuron').textContent+=' · Adjust and retry';return}
+ if(i==5){let x=5+r(6),n=0
+ show(title,'<p>Minimize x² to below 0.01 in four steps. The update is x minus learning rate × 2x.</p><pre id=loss></pre><div class=row>'+[.05,.4,1.1].map(a=>'<button class="outline rate">'+a+'</button>').join('')+'</div><small>Choose a learning rate each step.</small>')
+ let paint=()=>$('#loss').textContent='x = '+fmt(x)+' · Loss '+fmt(x*x)+' · '+(4-n)+' steps left';paint();document.querySelectorAll('.rate').forEach(b=>b.onclick=()=>{x-=+b.textContent*2*x;n++;paint();if(x*x<.01)end('A suitable step size brings the loss close to zero.');else if(n==4)show('Out of steps','<p>Try a rate closer to 0.5.</p>'+button('Retry','play(5)','btn'))});return}
+ if(i==6||i==10){let n=1+r(4),rows=i==6?['A · 0 min','B · missing','C · 17 min','C · 17 min','D · −9 min','E · 11 min']:['The','model','learns','from','small','examples'],answers=i==6?[1,3,4]:rows.map((_,k)=>k).filter(k=>k<=n)
+ show(title,'<p>'+(i==6?'Keep the first complete row per ID. Select rows to remove. Delay must be nonnegative.':'Select every token visible to “'+rows[n]+'” in causal self-attention, including itself.')+'</p>'+rows.map((a,j)=>'<label><input type=checkbox class=token value="'+j+'">'+a+'</label>').join('')+button('Check selection','','btn submitGame')+'<p id=hint></p>')
+ $('.submitGame').onclick=()=>{let a=[...document.querySelectorAll('.token:checked')].map(c=>+c.value);if(String(a)==String(answers))end(i==6?'Zero is valid. Missing and invalid delays were removed along with one duplicate.':'A causal mask blocks future words.');else $('#hint').textContent=i==6?'Keep zero, remove the second copy and check the allowed range.':'Only current and earlier tokens are visible.'};return}
+ if(i==7){let centers=[2,9],pts=[1,3,4,7,8,10].sort(()=>Math.random()-.5)
+ show(title,'<p>Two cluster centers sit at 2 and 9. Assign each point to its nearest center.</p>'+pts.map(v=>'<label>Point '+v+'<select class=cluster><option value="">Choose center</option><option>2</option><option>9</option></select></label>').join('')+button('Update centers','','btn submitGame')+'<p id=hint></p>')
+ $('.submitGame').onclick=()=>{if([...document.querySelectorAll('.cluster')].every((c,j)=>+c.value===centers[Number(pts[j]>5.5)]))end('New centers are 2.67 and 8.33, the means of their assigned points.');else $('#hint').textContent='The midpoint is 5.5. Try again.'};return}
+ if(i==8){let options=[[99,67],[91,89],[74,72]].sort(()=>Math.random()-.5);return choice('Choose the strongest generalization.\nTraining / validation accuracy',options.map(a=>a.join('% / ')+'%'),options.findIndex(a=>a[1]==89),'Select using validation performance. A wide gap can signal overfitting.')}
+ let a=2+r(3),b=5+r(3),c=8+r(3),opts=[a+' × '+c,a+' × '+b,b+' × '+c].sort(()=>Math.random()-.5)
+ choice('('+a+' × '+b+') @ ('+b+' × '+c+')\nWhat is the output shape?',opts,opts.indexOf(a+' × '+c),'The inner dimensions match. The two outer dimensions remain.')
+}
+
+</script><script>
+function discover(){
+ github()
+ $('.intro').innerHTML='<h1>Discover</h1><p>Daily GitHub picks, models and research. Live sections refresh on your first visit each day.</p>'
+ main.insertAdjacentHTML('beforeend','<div class="row between space"><h2>Hugging Face</h2>'+button('Refresh','remoteFeed(true)')+'</div><div id=hf></div><h2>Browse more sources</h2><div class=grid>'+[['arXiv · machine learning','https://arxiv.org/list/cs.LG/recent'],['Kaggle · competitions','https://www.kaggle.com/competitions'],['YouTube · new ML tutorials','https://www.youtube.com/results?search_query=machine+learning+tutorial&sp=CAI%253D'],['AI internships · India','https://www.linkedin.com/jobs/search/?keywords=machine%20learning%20intern&location=India'],['Hackathons · Devfolio','https://devfolio.co/hackathons'],['Papers · Hugging Face','https://huggingface.co/papers']].map(([t,u])=>'<div class=card>'+link(u,t)+'</div>').join('')+'</div>')
+ remoteFeed()
+}
+async function remoteFeed(force=false){
+ let node=$('#hf');if(!node)return;let data=JSON.parse(memoryStore.hfDaily||'{}')
+ node.textContent='Checking models, datasets and papers…'
+ let types=['models','datasets','daily_papers']
+ let items=await Promise.all(types.map(async k=>{
+ if(data[k]?.date==dateKey()&&!force)return data[k]
+ try{
+ let r=await fetch('https://huggingface.co/api/'+k+(k=='daily_papers'?'?limit=3':'?sort=trendingScore&limit=3'),{signal:AbortSignal.timeout(8500)})
+ let list=(await r.json()).map(v=>{let id=v.paper?.id||v.id;if(!/^[a-zA-Z0-9._/-]+$/.test(id))return null;return [v.title||v.paper?.title||id,'https://huggingface.co/'+(k=='models'?'':k=='datasets'?'datasets/':'papers/')+id,v.pipeline_tag||v.summary?.slice(0,180)||'Read the overview and examples.']}).filter(Boolean).slice(0,3)
+ if(!list.length)throw Error();return data[k]={date:dateKey(),list}
+ }catch{return data[k]}}))
+ memoryStore.hfDaily=JSON.stringify(data)
+ node.innerHTML='<div class=grid>'+items.map((a,i)=>'<div class=card><h3>'+['Trending models','Trending datasets','Daily papers'][i]+'</h3><small>'+(a?.date||'Live feed unavailable')+'</small>'+(a?a.list.map(([t,u,d])=>link(u,esc(t))+'<small>'+esc(d)+'</small>').join(''):link('https://huggingface.co/'+['models','datasets','papers'][i],'Open source'))+'</div>').join('')+'</div>'
+}
+function vault(){
+ main.innerHTML=intro('Knowledge vault','Save links, import documents and schedule flashcards for revision.')+'<div class=half><section class="panel stack"><h2>New entry</h2><label>Title or question<input id=vt maxlength=180></label><label>Notes or source URL<textarea id=vn maxlength=55000></textarea></label><label>Optional flashcard answer<input id=va maxlength=1000></label><label>Import text, Markdown or PDF<input type=file accept=".txt,.md,.pdf" id=vf></label><small id=vstatus>Text PDFs need internet access for the PDF reader. First 25 pages or 55,000 characters.</small>'+button('Save entry','saveNote()','btn')+'</section><section class="panel stack"><h2>Revision queue</h2><div id=queue></div><h3>Lesson notes</h3><div id=lessonNotes></div></section></div><label>Search your vault<input id=search type=search oninput="searchVault()" placeholder="Search by title or content"></label><div id=entries class=grid></div>'
+ $('#vf').onchange=importText;searchVault()
+}
+async function importText(e){
+ let file=e.target.files[0];if(!file)return;let status=$('#vstatus');status.textContent='Reading…'
+ try{if(file.size>8e6)throw Error('Maximum file size is 8 MB.');let text=''
+ if(/\.pdf$/i.test(file.name)){let url='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/',pdf=await import(url+'pdf.min.mjs');pdf.GlobalWorkerOptions.workerSrc=url+'pdf.worker.min.mjs'
+ let doc=await pdf.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise
+ for(let i=1;i<=Math.min(25,doc.numPages)&&text.length<55000;i++){let p=await doc.getPage(i);text+=(await p.getTextContent()).items.map(i=>i.str).join(' ')+'\n'}await doc.destroy()}else text=await file.text()
+ if(!text.trim())throw Error('No readable text. Use a text PDF or paste notes.')
+ if(!status.isConnected)return;$('#vt').value=file.name;$('#vn').value=text.slice(0,55000);status.textContent='Preview the extracted text above, then save.'
+ }catch(err){status.textContent='Import unavailable. '+err.message+' You can paste text instead.'}
+}
+function saveNote(){let title=$('#vt').value.trim(),text=$('#vn').value.trim(),answer=$('#va').value.trim();if(!title||(!text&&!answer))return notify('Add a title and either notes or an answer.')
+ if(JSON.stringify(state).length+text.length>1750000)return notify('Storage nearly full. Export and remove older notes first.')
+ state.vault.unshift({title,text,answer,due:stamp(),gap:0});record();vault()}
+function searchVault(){let q=$('#search').value.toLowerCase(),due=state.vault.filter(r=>r.answer&&r.due<=stamp())
+ $('#queue').innerHTML=due.length?due.map(v=>button(esc(v.title),'recall('+state.vault.indexOf(v)+')','outline')).join(''):'<p>No flashcards due. Add a question and answer to start.</p>'
+ $('#lessonNotes').innerHTML=Object.entries(state.notes).filter(([i,n])=>n&&n.toLowerCase().includes(q)).map(([i,n])=>'<details><summary>Day '+(+i+1)+'</summary><p class=prose>'+esc(n)+'</p></details>').join('')||'<p>No matching lesson notes.</p>'
+ $('#entries').innerHTML=state.vault.map((r,i)=>{if(![r.title,r.text,r.answer].join(' ').toLowerCase().includes(q))return '';let url=/^https?:\/\/[^\s"<>]+$/i.test(r.text)
+ return '<div class=card><h3>'+esc(r.title)+'</h3>'+(url?link(esc(r.text),'Open link'):'<p>'+esc(r.text.slice(0,190))+'</p>')+(r.answer?'<small>Review in '+Math.max(0,r.due-stamp())+' days</small>':'')+'<div class="row wrap">'+button('Open','readNote('+i+')')+button('Ask mentor','studyNote('+i+')')+button('Remove','removeNote('+i+')')+'</div></div>'}).join('')||'<p>No matching saved entries.</p>'
+}
+function studyNote(i){let r=state.vault[i];askPreset(2,r.title+'\n'+r.text+'\n'+r.answer)}
+function readNote(i){let r=state.vault[i];show(esc(r.title),'<div class=prose>'+esc(r.text)+'</div>'+ (r.answer?button('Review','recall('+i+')','btn'):'')+button('Download','download("note.txt",state.vault['+i+'].text)'))}
+function removeNote(i){show('Remove this entry?','<p>'+esc(state.vault[i].title)+'</p>'+button('Remove entry','state.vault.splice('+i+',1);save();modal.close();searchVault()','btn'))}
+function recall(i){let r=state.vault[i];show('Recall','<h3>'+esc(r.title)+'</h3><details><summary>Reveal answer</summary><p>'+esc(r.answer)+'</p><div class="row space">'+button('Try tomorrow','rateCard('+i+',false)')+button('Remembered','rateCard('+i+',true)','btn')+'</div></details>')}
+function rateCard(i,ok){let r=state.vault[i];r.gap=ok?Math.min(30,Math.max(2,r.gap*2)):1;r.due=stamp()+r.gap;record();modal.close();go(page)}
+const briefs=[
+['House price estimator','Use the California housing dataset. Compare a median baseline with regression.','https://scikit-learn.org/stable/datasets/real_world.html'],
+['Spam detector','Count words with TF-IDF and fit a binary classifier. Check false positives.','https://archive.ics.uci.edu/dataset/228/sms+spam+collection'],
+['Student performance','Use study hours to predict exam scores. Explain limitations and avoid personal identifiers.','https://archive.ics.uci.edu/dataset/320/student+performance'],
+['Train delay prediction','Use distance, stops and weather. Compare MAE on later journeys. Start with the model lab sample.','https://www.kaggle.com/datasets?search=train+delay'],
+['Recommendation engine','Rank films from user ratings. Compare precision at five with a popularity baseline.','https://grouplens.org/datasets/movielens/'],
+['Image classifier','Train a CNN on FashionMNIST. Inspect five misclassified images.','https://pytorch.org/tutorials/beginner/basics/intro.html'],
+['RAG study assistant','Index notes, retrieve passages and cite them. Test ten questions with known answers.','https://huggingface.co/learn/llm-course/chapter1/1'],
+['Fine-tune a small model','Train a text classifier with a pretrained encoder. Measure F1 on held-out examples.','https://huggingface.co/docs/transformers/tasks/sequence_classification'],
+['Voice assistant','Transcribe short recordings you own. Compare word error rates with background noise.','https://github.com/openai/whisper'],
+['Multi-agent research','Build a planner, researcher and verifier. Count unsupported claims across five queries.','https://docs.langchain.com/oss/python/langgraph/overview'],
+['AI feedback service','Serve a classifier through an API. Validate requests and measure response latency.','https://fastapi.tiangolo.com/tutorial/'],
+['Production ML pipeline','Version a dataset, log experiments and check for drift. Document rollback steps.','https://mlflow.org/docs/latest/']]
+const milestones=['Define the input, output and success metric','Prepare a reproducible dataset and split','Build a baseline and record a result','Evaluate mistakes and improve the solution','Publish a README, demo and limitations']
+function projects(){
+ main.innerHTML=intro('Project lab','Choose a build, track five milestones and collect evidence for your portfolio.')+'<div class=tabs>'+['Beginner','Intermediate','Advanced','Industry'].map((s,i)=>button(s,'state.level='+i+';save();projects()',state.level==i?'active':'')).join('')+'</div><div class=grid>'+briefs.map(([t,d,u],i)=>Math.floor(i/3)!=state.level?'':'<div class=card><span class=label>'+Object.values(state.work[i]?.checks||{}).filter(Boolean).length+' / 5 milestones</span><h2>'+t+'</h2><p>'+d+'</p>'+link(u,'Dataset or guide')+button('Open project','project('+i+')','btn')+'</div>').join('')+'</div><div class="row between wrap"><h2>Portfolio</h2>'+button('Export Markdown','portfolio()')+'</div><div class=grid>'+Object.entries(state.work).filter(([k,w])=>w.summary||w.url).map(([k,w])=>'<div class=card><h3>'+briefs[k][0]+'</h3><p>'+esc(w.summary)+'</p>'+(/^https?:\/\/[^\s"<>]+$/.test(w.url)?link(esc(w.url),'Repository'):'')+button('Edit','project('+k+')')+'</div>').join('')+'</div>'
+}
+function project(i){let w=state.work[i]??={checks:{},summary:'',url:''};show(briefs[i][0],'<p>'+briefs[i][1]+'</p>'+milestones.map((s,j)=>'<label><input type=checkbox '+(w.checks[j]?'checked':'')+' onchange="state.work['+i+'].checks['+j+']=this.checked;record();projects()">'+s+'</label>').join('')+'<label>Result and limitations<textarea id=summary maxlength=3000></textarea></label><label>Repository URL<input id=repo type=url></label>'+button('Save to portfolio','record();modal.close();projects()','btn')+button('Open model lab','modal.close();go(6)'))
+ for(let [sel,k] of [['#summary','summary'],['#repo','url']]){$(sel).value=w[k];$(sel).oninput=e=>{w[k]=e.target.value;save()}}}
+function portfolio(){let data=Object.entries(state.work).filter(([i,w])=>w.summary||w.url);if(!data.length)return notify('Add a result or repository to a project first.');download('portfolio.md','# AI Engineering Portfolio\n\n'+data.map(([i,w])=>'## '+briefs[i][0]+'\n'+w.summary+'\n'+w.url).join('\n\n'))}
+
+</script><script>
+const interviews=[
+ ['Machine learning','Why can 99% accuracy be misleading on a fraud dataset?',['imbalance','precision','recall'],'A majority-class model can miss every rare case. Discuss class imbalance, precision and recall, then choose a threshold based on the cost of mistakes.'],
+ ['SQL','How would you find stations with average delay above 10 minutes?',['avg','group by','having'],'SELECT station, AVG(delay) FROM trips GROUP BY station HAVING AVG(delay) > 10;'],
+ ['DSA','How would you find two numbers that add up to a target in linear time?',['hash','complement','o(n)'],'Scan once. Check whether the complement is in a hash map before inserting each value. Average time O(n), space O(n).'],
+ ['Python','When would you choose a generator over a list?',['yield','memory','lazy'],'A generator uses yield for lazy evaluation, reducing peak memory when streaming large inputs.'],
+ ['Communication','Explain a project to a nontechnical interviewer.',['problem','action','result'],'Explain the problem, your action and one measurable result in under a minute. Include a limitation.'],
+ ['Deployment','How would you monitor a prediction service?',['latency','drift','error'],'Measure request latency, error rates and changes in the distribution of inputs. Check accuracy when labels arrive.']]
+function career(){
+ main.innerHTML=intro('Career studio','Practice interviews, review your profile and track internship applications.')+'<div class=half><section class="panel stack"><h2>Interview arena</h2><label>Practice area<select id=area onchange="question()">'+interviews.map(([s],i)=>'<option value="'+i+'">'+s+'</option>').join('')+'</select></label><h3 id=prompt></h3><textarea placeholder="Explain your reasoning…" id=response></textarea>'+button('Check key concepts','checkResponse()','btn')+button('Review with mentor','askPreset(4,document.querySelector("#prompt").textContent+" "+document.querySelector("#response").value)')+'<div id=rubric></div></section><section class="panel stack"><h2>Profile review</h2><label>Paste a resume without contact details<textarea id=cv></textarea></label>'+button('Check resume','reviewCV()')+button('Ask mentor','askPreset(5,document.querySelector("#cv").value)')+'<div id=cvResult></div><label>Public GitHub username<input id=handle></label>'+button('Review public repos','reviewRepos()')+'<div id=repoResult></div></section></div><section class="panel stack"><h2>Internship tracker</h2><div class=row><label>Company and role<input id=role maxlength=150></label><label>Next follow-up<input type=date id=deadline></label></div>'+button('Add opportunity','addRole()','btn')+'<div id=roles class=stack></div>'+link('https://www.linkedin.com/jobs/search/?keywords=AI%20intern&location=India','Find AI internships in India')+'</section><h2 class=space>Interview history</h2><div class=grid>'+state.interviews.slice(0,6).map(r=>'<div class=card><small>'+r.date+' · '+r.points+'/3 keywords</small><h3>'+interviews[r.i][0]+'</h3><p>'+esc(r.text)+'</p></div>').join('')+'</div>'
+ question();roles()
+}
+function question(){$('#prompt').textContent=interviews[+$('#area').value][1];$('#response').value='';$('#rubric').innerHTML=''}
+function checkResponse(){let i=+$('#area').value,text=$('#response').value.trim(),[,q,words,ref]=interviews[i];if(!text)return notify('Write your answer first.');let points=words.filter(w=>text.toLowerCase().includes(w)).length
+ state.interviews.unshift({date:dateKey(),i,text:text.slice(0,2000),points});state.interviews.length=Math.min(40,state.interviews.length);record();$('#rubric').innerHTML='<b>'+points+'/3 keywords found</b><p>Check for '+words.join(', ')+'. This is a keyword check only.</p><div class=dark>'+ref+'</div>'}
+function reviewCV(){let text=$('#cv').value;if(!text.trim())return notify('Paste your resume first.');$('#cvResult').innerHTML=[[/github/i,'GitHub link'],[/\d+(\.\d+)?\s*(%|ms|seconds|users|rows)/i,'Measured result'],[/project/i,'Project section'],[/python|pytorch|tensorflow|scikit/i,'AI stack'],[/trained|deployed|built|designed/i,'Action verbs']].map(([re,t])=>'<p>'+(re.test(text)?'Found · ':'Consider adding · ')+t+'</p>').join('')}
+async function reviewRepos(){let u=$('#handle').value.trim(),node=$('#repoResult');if(!/^[\w-]{1,39}$/.test(u))return notify('Enter a GitHub username.');node.textContent='Checking public repositories…'
+ try{let r=await fetch('https://api.github.com/users/'+u+'/repos?sort=updated&per_page=30',{signal:AbortSignal.timeout(8500)});if(!r.ok)throw Error();let repos=(await r.json()).filter(x=>!x.fork);node.textContent=repos.length+' recent original repos · '+repos.filter(x=>x.description).length+' descriptions · '+repos.filter(x=>x.homepage).length+' homepages. Add a demo and short description to your strongest projects.'}catch{node.textContent='Could not retrieve this profile. Verify the username or retry later.'}}
+function roles(){$('#roles').innerHTML=state.applications.map((a,i)=>'<div class="row between"><span>'+esc(a.role)+' · '+esc(a.due||'No follow-up')+'</span><label><select aria-label="Application status" onchange="state.applications['+i+'].stage=this.value;save()">'+['Saved','Applied','Interview','Offer','Closed'].map(t=>'<option '+(a.stage==t?'selected':'')+'>'+t+'</option>').join('')+'</select></label></div>').join('')}
+function addRole(){if(!$('#role').value.trim())return;state.applications.push({role:$('#role').value.trim(),due:$('#deadline').value,stage:'Saved'});save();$('#role').value='';roles()}
+
+</script><script>init()</script></html>
